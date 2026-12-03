@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Propiedad | Josué Luna, asesor inmobiliario en Guatemala</title>
+  <meta name="description" content="Detalle de la propiedad: fotos, precio, habitaciones, baños y ubicación. Josué Luna, asesor inmobiliario en zona 10, 14, 15, 16 y Carretera a El Salvador.">
+  <meta name="theme-color" content="#F7F6F3">
+
+  <link rel="icon" href="./img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado encabezado--claro">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="./index.html">
+        <img class="marca__logo" src="./img/logo.svg" alt="" width="34" height="34">
+        <span class="marca__texto" data-marca="nombre"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="./index.html">Inicio</a>
+        <a href="./propiedades.html" aria-current="page">Propiedades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Se llena desde js/ficha.js -->
+  </main>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos a pantalla completa">
+    <img class="visor__imagen" id="visor-imagen" src="data:," alt="" width="1600" height="1067">
+    <button class="visor__boton visor__cerrar" type="button" id="visor-cerrar" aria-label="Cerrar"></button>
+    <button class="visor__boton visor__anterior" type="button" id="visor-anterior" aria-label="Foto anterior"></button>
+    <button class="visor__boton visor__siguiente" type="button" id="visor-siguiente" aria-label="Foto siguiente"></button>
+    <p class="visor__contador" id="visor-contador"></p>
+  </div>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__nombre" data-marca="nombre"></p>
+          <p class="pie__sub"><span data-marca="titulo"></span> · <span data-marca="empresa"></span></p>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a data-marca-telefono target="_blank" rel="noopener"></a></li>
+            <li><a data-marca-correo></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sitio</h2>
+          <ul>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./propiedades.html">Propiedades</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <span data-marca-ano></span>
+        <span data-marca="empresa"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/datos.js"></script>
+  <script src="./js/ficha.js"></script>
+</body>
+</html>

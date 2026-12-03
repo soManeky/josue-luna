@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Propiedades en venta y renta | Josué Luna, asesor inmobiliario</title>
+  <meta name="description" content="Casas, apartamentos y terrenos en venta y renta en zona 10, 14, 15, 16 y Carretera a El Salvador, Guatemala.">
+  <meta name="theme-color" content="#0B1F3A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:title" content="Propiedades en venta y renta | Josué Luna">
+  <meta property="og:description" content="Casas, apartamentos y terrenos en zona 10, 14, 15, 16 y Carretera a El Salvador.">
+  <meta property="og:image" content="./img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="./img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="./index.html">
+        <img class="marca__logo" src="./img/logo.svg" alt="" width="34" height="34">
+        <span class="marca__texto" data-marca="nombre"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="./index.html">Inicio</a>
+        <a href="./propiedades.html" aria-current="page">Propiedades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cabecera">
+      <div class="contenedor">
+        <p class="antetitulo">Catálogo</p>
+        <h1>Propiedades</h1>
+        <p>Casas, apartamentos y terrenos seleccionados en las mejores zonas de la ciudad.</p>
+      </div>
+    </section>
+
+    <section class="filtros" aria-label="Buscar y filtrar">
+      <form class="contenedor" id="filtros" role="search">
+        <label class="filtros__busqueda">
+          <span class="oculto-visual">Buscar por palabra</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" name="q" placeholder="Buscar por sector, zona o detalle" autocomplete="off">
+        </label>
+
+        <div class="filtros__rejilla">
+          <label class="campo">
+            <span>Operación</span>
+            <select name="operacion">
+              <option value="">Todas</option>
+              <option value="venta">Venta</option>
+              <option value="renta">Renta</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Tipo</span>
+            <select name="tipo" id="filtro-tipo"><option value="">Todos</option></select>
+          </label>
+          <label class="campo">
+            <span>Zona</span>
+            <select name="zona" id="filtro-zona"><option value="">Todas</option></select>
+          </label>
+          <label class="campo">
+            <span>Precio mínimo (Q)</span>
+            <input type="number" name="min" min="0" step="1000" inputmode="numeric" placeholder="Sin mínimo">
+          </label>
+          <label class="campo">
+            <span>Precio máximo (Q)</span>
+            <input type="number" name="max" min="0" step="1000" inputmode="numeric" placeholder="Sin máximo">
+          </label>
+          <label class="campo">
+            <span>Habitaciones</span>
+            <select name="hab">
+              <option value="">Cualquiera</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filtros__pie">
+          <p class="contador" id="contador" aria-live="polite"></p>
+          <div class="orden">
+            <label for="orden">Ordenar</label>
+            <select name="orden" id="orden">
+              <option value="recientes">Más recientes</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+            </select>
+            <button class="enlace-limpiar" type="button" id="limpiar">Limpiar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" aria-label="Resultados" style="padding-top:3rem">
+      <div class="contenedor">
+        <div class="rejilla-propiedades" id="resultados"></div>
+        <div class="sin-resultados" id="sin-resultados" hidden>
+          <p>No hay propiedades con esos filtros.</p>
+          <button class="boton boton--linea" type="button" id="limpiar-vacio">Limpiar filtros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__nombre" data-marca="nombre"></p>
+          <p class="pie__sub"><span data-marca="titulo"></span> · <span data-marca="empresa"></span></p>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a data-marca-telefono target="_blank" rel="noopener"></a></li>
+            <li><a data-marca-correo></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sitio</h2>
+          <ul>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./propiedades.html">Propiedades</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <span data-marca-ano></span>
+        <span data-marca="empresa"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/datos.js"></script>
+  <script src="./js/catalogo.js"></script>
+</body>
+</html>

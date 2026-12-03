@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Josué Luna | Asesor inmobiliario en Guatemala</title>
+  <meta name="description" content="Casas y apartamentos en venta y renta en zona 10, 14, 15, 16 y Carretera a El Salvador.">
+  <meta name="theme-color" content="#0B1F3A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:title" content="Josué Luna | Asesor inmobiliario en Guatemala">
+  <meta property="og:description" content="Casas y apartamentos en venta y renta en zona 10, 14, 15, 16 y Carretera a El Salvador.">
+  <meta property="og:image" content="./img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="./img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/estilos.css">
+
+  <script type="application/ld+json" id="datos-estructurados">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Josué Luna",
+    "description": "Casas y apartamentos en venta y renta en zona 10, 14, 15, 16 y Carretera a El Salvador.",
+    "image": "./img/josue.jpg",
+    "telephone": "+502XXXXXXXX",
+    "areaServed": ["Zona 10", "Zona 14", "Zona 15", "Zona 16", "Carretera a El Salvador"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Ciudad de Guatemala", "addressCountry": "GT" },
+    "parentOrganization": { "@type": "Organization", "name": "ProMax Partner Plus" }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="./index.html">
+        <img class="marca__logo" src="./img/logo.svg" alt="" width="34" height="34">
+        <span class="marca__texto" data-marca="nombre"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="./index.html" aria-current="page">Inicio</a>
+        <a href="./propiedades.html">Propiedades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Primer panel -->
+    <section class="portada" aria-labelledby="nombre-asesor">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto aparecer">
+          <h1 class="portada__nombre" id="nombre-asesor" data-marca="nombre"></h1>
+          <p class="portada__titulo"><span data-marca="titulo"></span> · <span data-marca="empresa"></span></p>
+          <hr class="linea-dorada">
+          <p class="portada__especialidad" data-marca="especialidad"></p>
+
+          <form class="buscador-corto" id="buscador-corto" action="./propiedades.html" method="get">
+            <label>
+              <span>Operación</span>
+              <select name="operacion">
+                <option value="">Todas</option>
+                <option value="venta">Venta</option>
+                <option value="renta">Renta</option>
+              </select>
+            </label>
+            <label>
+              <span>Tipo</span>
+              <select name="tipo" id="buscador-tipo">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label>
+              <span>Zona</span>
+              <select name="zona" id="buscador-zona">
+                <option value="">Todas</option>
+              </select>
+            </label>
+            <button class="boton" type="submit">Ver propiedades</button>
+          </form>
+        </div>
+
+        <div class="portada__lateral aparecer">
+          <figure class="retrato">
+            <img id="foto-portada" src="./img/josue.jpg" alt="" width="800" height="1000" fetchpriority="high">
+          </figure>
+
+          <form class="tarjeta-form" id="form-breve">
+            <h2>Contame qué buscás</h2>
+            <label class="campo">
+              <span>Nombre</span>
+              <input type="text" name="nombre" autocomplete="name" required>
+            </label>
+            <label class="campo">
+              <span>Teléfono</span>
+              <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="campo">
+              <span>¿Qué estás buscando?</span>
+              <input type="text" name="busca" placeholder="Ej.: casa en zona 16" required>
+            </label>
+            <button class="boton boton--ancho" type="submit">Enviar</button>
+            <p class="confirmacion" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quién soy -->
+    <section class="seccion" id="quien-soy" aria-labelledby="titulo-quien">
+      <div class="contenedor quien__rejilla">
+        <div class="quien__foto aparecer">
+          <img id="foto-quien" src="./img/josue.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async">
+        </div>
+        <div class="quien__texto aparecer">
+          <p class="antetitulo">Quién soy</p>
+          <h2 class="seccion__titulo" id="titulo-quien">Una asesoría cercana, de principio a fin</h2>
+          <div id="texto-quien"></div>
+          <div class="cifras" id="cifras"></div>
+          <ul class="etiquetas" id="zonas" aria-label="Zonas en las que trabajo"></ul>
+          <p class="respaldo">Respaldado por&nbsp;<strong data-marca="empresa"></strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Propiedades destacadas -->
+    <section class="seccion" id="destacadas" aria-labelledby="titulo-destacadas" style="padding-top:0">
+      <div class="contenedor">
+        <p class="antetitulo aparecer">Selección</p>
+        <h2 class="seccion__titulo aparecer" id="titulo-destacadas">Propiedades destacadas</h2>
+        <p class="seccion__intro aparecer">Una muestra de lo que tengo disponible ahora.</p>
+        <div class="rejilla-propiedades rejilla-propiedades--dos" id="lista-destacadas"></div>
+        <div class="centro">
+          <a class="boton boton--linea" href="./propiedades.html">Ver todas las propiedades</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Contacto -->
+    <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto__rejilla">
+        <div class="contacto__datos aparecer">
+          <p class="antetitulo">Contacto</p>
+          <h2 class="seccion__titulo" id="titulo-contacto">Conversemos</h2>
+          <p>Contame qué necesitás y te respondo personalmente.</p>
+          <ul class="contacto__lista">
+            <li><span>WhatsApp</span><a data-marca-telefono target="_blank" rel="noopener"></a></li>
+            <li><span>Correo</span><a data-marca-correo></a></li>
+          </ul>
+          <a class="boton" id="boton-whatsapp-contacto" data-marca-whatsapp target="_blank" rel="noopener"></a>
+        </div>
+
+        <form class="formulario-contacto aparecer" id="form-contacto">
+          <div class="fila-dos">
+            <label class="campo">
+              <span>Nombre</span>
+              <input type="text" name="nombre" autocomplete="name" required>
+            </label>
+            <label class="campo">
+              <span>Teléfono</span>
+              <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <label class="campo">
+            <span>Correo</span>
+            <input type="email" name="correo" autocomplete="email">
+          </label>
+          <fieldset class="opciones">
+            <legend>Me interesa</legend>
+            <div class="opciones__fila">
+              <label class="opcion"><input type="radio" name="interes" value="comprar" checked><span>Comprar</span></label>
+              <label class="opcion"><input type="radio" name="interes" value="rentar"><span>Rentar</span></label>
+              <label class="opcion"><input type="radio" name="interes" value="vender mi propiedad"><span>Vender mi propiedad</span></label>
+            </div>
+          </fieldset>
+          <label class="campo">
+            <span>Mensaje</span>
+            <textarea name="mensaje" rows="4"></textarea>
+          </label>
+          <button class="boton" type="submit">Enviar mensaje</button>
+          <p class="confirmacion" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Pie -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__nombre" data-marca="nombre"></p>
+          <p class="pie__sub"><span data-marca="titulo"></span> · <span data-marca="empresa"></span></p>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a data-marca-telefono target="_blank" rel="noopener"></a></li>
+            <li><a data-marca-correo></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sitio</h2>
+          <ul>
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./propiedades.html">Propiedades</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <span data-marca-ano></span>
+        <span data-marca="empresa"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/datos.js"></script>
+  <script src="./js/inicio.js"></script>
+</body>
+</html>

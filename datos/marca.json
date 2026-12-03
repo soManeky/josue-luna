@@ -1,0 +1,27 @@
+{
+  "nombre": "Josué Luna",
+  "titulo": "Asesor inmobiliario",
+  "empresa": "ProMax Partner Plus",
+  "especialidad": "Casas y apartamentos en las mejores zonas de la ciudad",
+  "zonas": ["Zona 10", "Zona 14", "Zona 15", "Zona 16", "Carretera a El Salvador"],
+  "whatsapp": "502XXXXXXXX",
+  "correo": "[POR CONFIRMAR]",
+  "foto": "img/josue.jpg",
+  "quienSoy": "[POR CONFIRMAR] Dos o tres párrafos cortos sobre su historia, cómo trabaja y por qué lo eligen.",
+  "cifras": [
+    { "valor": "[X]", "etiqueta": "años de experiencia" },
+    { "valor": "[X]", "etiqueta": "propiedades cerradas" },
+    { "valor": "[X]", "etiqueta": "familias acompañadas" }
+  ],
+  "colores": {
+    "marino": "#0B1F3A",
+    "dorado": "#C6A15B",
+    "plateado": "#C9CED6",
+    "negro": "#0A0A0B",
+    "claro": "#F7F6F3"
+  },
+  "seo": {
+    "titulo": "Josué Luna | Asesor inmobiliario en Guatemala",
+    "descripcion": "Casas y apartamentos en venta y renta en zona 10, 14, 15, 16 y Carretera a El Salvador."
+  }
+}
