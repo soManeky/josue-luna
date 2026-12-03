@@ -277,12 +277,14 @@ p { margin: 0 0 1em; }
   max-width: 26rem;
   margin: 0 auto;
 }
+.retrato { margin: 0 auto; }
+/* Marco fino desplazado hacia arriba a la derecha */
 .retrato::before {
   content: "";
   position: absolute;
-  inset: -0.9rem 0.9rem 0.9rem -0.9rem;
+  inset: -1rem -1rem 1rem 1rem;
   border: 1px solid var(--dorado);
-  opacity: .55;
+  opacity: .45;
   pointer-events: none;
 }
 .retrato img {
@@ -293,17 +295,52 @@ p { margin: 0 0 1em; }
   filter: saturate(.85);
 }
 
+/* Formulario breve: panel oscuro y translúcido que se apoya
+   sobre la parte baja de la foto, sin tapar el rostro. */
 .tarjeta-form {
   position: relative;
-  margin: -3.5rem 1rem 0;
-  background: var(--claro);
-  color: var(--negro);
-  padding: 1.75rem 1.5rem 1.5rem;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55);
+  z-index: 2;
+  margin: -5rem 1rem 0;
+  max-width: 26rem;
+  background: rgba(11, 31, 58, .9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--linea-oscura);
+  border-top: 1px solid var(--dorado);
+  color: var(--claro);
+  padding: 1.6rem 1.5rem 1.4rem;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+}
+@media (min-width: 480px) {
+  .tarjeta-form { margin-left: auto; margin-right: auto; }
 }
 .tarjeta-form h2 {
-  font-size: 1.55rem;
-  margin-bottom: 1.25rem;
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: .35rem;
+}
+.tarjeta-form__intro {
+  font-size: .82rem;
+  color: var(--plateado);
+  margin-bottom: 1.1rem;
+}
+.tarjeta-form__fila { display: grid; gap: 0 1.25rem; }
+.tarjeta-form .campo { margin-bottom: .85rem; }
+.tarjeta-form .campo span { color: var(--plateado); }
+.tarjeta-form .campo input {
+  color: var(--claro);
+  border-bottom-color: var(--linea-oscura);
+  padding: .45rem 0;
+}
+.tarjeta-form .campo input::placeholder { color: var(--plateado); opacity: .45; }
+.tarjeta-form .campo input:focus { border-color: var(--dorado); }
+.tarjeta-form .campo--error input { border-color: #D98C8C; }
+.tarjeta-form .campo__error { color: #E7A9A9; }
+.tarjeta-form .boton { margin-top: .4rem; }
+.tarjeta-form .confirmacion { color: var(--claro); border-top-color: var(--dorado); }
+.tarjeta-form input:-webkit-autofill {
+  -webkit-text-fill-color: var(--claro);
+  -webkit-box-shadow: 0 0 0 40px #13294A inset;
 }
 
 /* ---------- Formularios ---------- */
@@ -893,7 +930,8 @@ p { margin: 0 0 1em; }
   .filtros__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pie__rejilla { grid-template-columns: 2fr 1fr 1fr; }
   .galeria__miniaturas { grid-auto-columns: 15%; }
-  .tarjeta-form { margin: -4rem 2rem 0; }
+  .retrato { max-width: 26rem; }
+  .tarjeta-form__fila { grid-template-columns: 1fr 1fr; }
 }
 
 /* ---------- Computadora ---------- */
@@ -902,18 +940,21 @@ p { margin: 0 0 1em; }
   .portada__rejilla { grid-template-columns: 1.1fr .9fr; gap: 5rem; }
   .buscador-corto { grid-template-columns: repeat(3, 1fr) auto; }
   .buscador-corto .boton { grid-column: auto; }
-  .portada__lateral { display: grid; grid-template-columns: 1fr; }
-  .portada { padding-bottom: 7rem; }
-  .retrato { margin: 0 0 0 auto; width: 72%; }
+  .portada { padding-bottom: 6rem; }
+  .portada__lateral { padding-bottom: 10rem; }
+  .tarjeta-form { padding: 1.4rem 1.4rem 1.2rem; }
+  .tarjeta-form .campo { margin-bottom: .7rem; }
+  .tarjeta-form__intro { margin-bottom: .8rem; }
+  .retrato { margin: 0 0 0 auto; width: 80%; max-width: 25rem; }
+  /* El panel se apoya sobre el tercio inferior de la foto
+     y sobresale hacia la izquierda, hacia el texto. */
   .tarjeta-form {
     position: absolute;
-    left: -1.5rem; bottom: -4.5rem;
-    width: 17.5rem;
+    right: 4.5rem; bottom: 0;
+    width: min(23rem, 100%);
+    max-width: none;
     margin: 0;
-    padding: 1.5rem 1.4rem 1.25rem;
   }
-  .tarjeta-form h2 { font-size: 1.4rem; margin-bottom: .9rem; }
-  .tarjeta-form .campo { margin-bottom: .7rem; }
   .quien__rejilla { grid-template-columns: 5fr 7fr; gap: 6rem; }
   .rejilla-propiedades { grid-template-columns: repeat(3, 1fr); }
   .rejilla-propiedades--dos { grid-template-columns: repeat(2, 1fr); gap: 3.5rem 3rem; }
